@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ГБР РЫСЬ | Официальный портал Республики</title>
+    <style>
+        :root {
+            --primary: #0a0e14;
+            --accent: #960000;
+            --bright-red: #ff0000;
+            --secondary: #1a202c;
+            --text: #e2e8f0;
+            --white: #ffffff;
+        }
+        html { scroll-behavior: smooth; }
+        body { font-family: 'Segoe UI', Arial, sans-serif; margin: 0; background: #05070a; color: var(--text); }
+        header {
+            background: var(--primary); padding: 20px 10%;
+            display: flex; justify-content: space-between; align-items: center;
+            border-bottom: 2px solid var(--accent); position: sticky; top: 0; z-index: 1000;
+        }
+        .logo { font-weight: 900; font-size: 24px; text-transform: uppercase; letter-spacing: 3px; color: var(--white); }
+        nav { display: flex; align-items: center; }
+        nav a { color: var(--white); text-decoration: none; margin-left: 20px; font-size: 13px; text-transform: uppercase; font-weight: 600; transition: 0.3s; }
+        .nav-call {
+            background: var(--accent); padding: 10px 20px; border-radius: 4px; color: white !important;
+            animation: pulse 2s infinite; border: 1px solid var(--bright-red);
+        }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(255, 0, 0, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(255, 0, 0, 0); }
+        }
+        .hero {
+            background: linear-gradient(135deg, #0a0e14 0%, #1a202c 100%);
+            height: 350px; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center;
+        }
+        .section { padding: 60px 10%; }
+        .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+        .card { background: var(--secondary); padding: 30px; border-radius: 4px; border: 1px solid #2d3748; }
+        
+        /* СТИЛЬ РАМКИ ДЛЯ ОПИСАНИЯ */
+        .info-box {
+            background: #111827;
+            padding: 30px;
+            border-left: 5px solid var(--accent);
+            border: 1px solid #1f2937;
+            border-left: 5px solid var(--accent);
+            line-height: 1.8;
+            color: #cbd5e0;
+            margin-top: 20px;
+        }
+
+        .unit-badge { 
+            display: inline-block; background: var(--accent); color: white; padding: 5px 15px; 
+            font-weight: 900; text-transform: uppercase; border-radius: 3px; margin-bottom: 15px;
+        }
+        .unit-list { list-style: none; padding: 0; margin: 0; color: #cbd5e0; font-size: 14px; }
+        .unit-list li { margin-bottom: 8px; position: relative; padding-left: 20px; }
+        .unit-list li::before { content: "—"; position: absolute; left: 0; color: var(--accent); }
+        .item-box { background: #111827; padding: 20px; border: 1px solid #1f2937; position: relative; border-left: 5px solid var(--accent); margin-bottom: 15px; }
+        .del-btn { position: absolute; top: 10px; right: 10px; background: none; border: 1px solid #ff4d4d; color: #ff4d4d; cursor: pointer; font-size: 10px; padding: 2px 5px; }
+        .input, .select { width: 100%; padding: 12px; margin-bottom: 15px; background: #0d1117; border: 1px solid #30363d; color: white; border-radius: 4px; box-sizing: border-box; }
+        .btn { background: var(--accent); color: white; padding: 12px 20px; border: none; font-weight: bold; cursor: pointer; text-transform: uppercase; width: 100%; }
+        .modal { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.9); display: none; justify-content: center; align-items: center; z-index: 2000; }
+        .modal-content { background: var(--secondary); width: 90%; max-width: 450px; padding: 30px; border: 1px solid var(--accent); position: relative; }
+        .close { position: absolute; top: 10px; right: 15px; font-size: 24px; cursor: pointer; color: #718096; }
+        footer { background: #000; padding: 30px; text-align: center; color: #4a5568; font-size: 12px; }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">ГБР «РЫСЬ»</div>
+    <nav>
+        <a href="#about">Организация</a>
+        <a href="#units">Отделы</a>
+        <a href="#wanted">Ориентировки</a>
+        <a href="#reviews">Отзывы</a>
+        <a href="javascript:void(0)" class="nav-call" onclick="openModal('modal-call')">ЭКСТРЕННЫЙ ВЫЗОВ</a>
+    </nav>
+</header>
+
+<section class="hero">
+    <h1 style="color:white; text-transform:uppercase; letter-spacing:5px;">Безопасность Республики</h1>
+    <p style="color:#cbd5e0;">Профессиональное силовое сопровождение и защита граждан.</p>
+</section>
+
+<section class="section" id="about">
+    <h2 style="text-transform: uppercase;">Информация об организации</h2>
+    <div class="info-box">
+        ЧОП «РЫСЬ» — элитное подразделение Республики. Наша основная задача — обеспечение безопасности граждан, мгновенное прибытие на объекты по экстренным вызовам и ликвидация любых угроз. Мы используем передовое оснащение и подготовленные кадры для работы в ситуациях любой сложности. В то время как другие только начинают реагировать, мы уже работаем на месте.
+    </div>
+</section>
+
+<section class="section" id="active-calls" style="display:none; background: #1a0a0a;">
+    <h2 style="color: var(--bright-red);">ТЕКУЩИЕ ВЫЗОВЫ</h2>
+    <div id="calls-list"></div>
+</section>
+
+<section class="section" id="units" style="background: #080a0f;">
+    <h2>Направления деятельности</h2>
+    <div class="grid">
+        <div class="card">
+            <div class="unit-badge">ГБР</div>
+            <ul class="unit-list">
+                <li>Выезды на вызовы</li>
+                <li>Реакция на нападения, угрозы, оскорбления</li>
+                <li>Урегулирование конфликтов</li>
+                <li>Быстрое прибытие в точку происшествия</li>
+            </ul>
+        </div>
+        <div class="card">
+            <div class="unit-badge">ОСН</div>
+            <ul class="unit-list">
+                <li>Патрулирование территории</li>
+                <li>Обеспечение порядка на мероприятиях</li>
+                <li>Сопровождение</li>
+                <li>Контроль обстановки</li>
+                <li>Помощь в организации мероприятий</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="section" id="wanted">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;">
+        <h2>Реестр ориентировок</h2>
+        <button class="btn" style="width:auto;" onclick="openModal('modal-add')">Добавить</button>
+    </div>
+    <div id="wanted-list"></div>
+</section>
+
+<section class="section" id="reviews" style="background: #080a0f;">
+    <h2>Отзывы</h2>
+    <div style="max-width: 500px; margin-bottom: 20px;">
+        <input type="text" id="rev-name" class="input" placeholder="Ваш никнейм">
+        <textarea id="rev-text" class="input" rows="2" placeholder="Ваше сообщение"></textarea>
+        <button class="btn" onclick="addReview()">Оставить отзыв</button>
+    </div>
+    <div id="review-list"></div>
+</section>
+
+<footer>ЧОП «РЫСЬ» | Республика Province #3 | 2026</footer>
+
+<div class="modal" id="modal-call">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('modal-call')">&times;</span>
+        <h2 style="color: var(--bright-red);">ВЫЗОВ ГРУППЫ</h2>
+        <input type="text" id="c-loc" class="input" placeholder="Локация">
+        <textarea id="c-desc" class="input" rows="3" placeholder="Что случилось?"></textarea>
+        <select id="c-unit" class="select">
+            <option value="ГБР">ГБР</option>
+            <option value="ОСН">ОСН</option>
+        </select>
+        <button class="btn" onclick="sendEmergency()">ОТПРАВИТЬ</button>
+    </div>
+</div>
+
+<div class="modal" id="modal-add">
+    <div class="modal-content">
+        <span class="close" onclick="closeModal('modal-add')">&times;</span>
+        <h3>Новая ориентировка</h3>
+        <input type="text" id="w-nick" class="input" placeholder="Никнейм объекта">
+        <input type="text" id="w-car" class="input" placeholder="Автомобиль">
+        <button class="btn" onclick="submitWanted()">Опубликовать</button>
+    </div>
+</div>
+
+<script>
+    const TG_TOKEN = "8637821008:AAFMldq9ZH6hBLu8LmiY486iDFO6nCULS2c"; 
+    const TG_CHAT_ID = "7784033483"; 
+
+    async function sendToTelegram(text) {
+        const url = `https://api.telegram.org/bot${TG_TOKEN}/sendMessage`;
+        await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ chat_id: TG_CHAT_ID, text: text, parse_mode: "HTML" })
+        });
+    }
+
+    function openModal(id) { document.getElementById(id).style.display = 'flex'; }
+    function closeModal(id) { document.getElementById(id).style.display = 'none'; }
+
+    function sendEmergency() {
+        const loc = document.getElementById('c-loc').value;
+        const desc = document.getElementById('c-desc').value;
+        const unit = document.getElementById('c-unit').value;
+        if(!loc || !desc) return alert("Заполните поля!");
+
+        sendToTelegram(`🚨 <b>ВЫЗОВ ШТАБА</b>\n\n<b>Отдел:</b> ${unit}\n<b>Локация:</b> ${loc}\n<b>Ситуация:</b> ${desc}`);
+
+        document.getElementById('active-calls').style.display = 'block';
+        const div = document.createElement('div');
+        div.className = 'item-box';
+        div.innerHTML = `<button class="del-btn" onclick="this.parentElement.remove()">Закрыть</button>
+            <span class="unit-badge" style="font-size:10px;">${unit}</span>
+            <div style="margin-top:5px;"><b>ЛОКАЦИЯ:</b> ${loc}<br><b>СУТЬ:</b> ${desc}</div>`;
+        document.getElementById('calls-list').prepend(div);
+        closeModal('modal-call');
+    }
+
+    function submitWanted() {
+        const n = document.getElementById('w-nick').value;
+        const c = document.getElementById('w-car').value;
+        if(!n) return;
+
+        sendToTelegram(`👤 <b>НОВАЯ ОРИЕНТИРОВКА</b>\n<b>Объект:</b> ${n}\n<b>Авто:</b> ${c}`);
+
+        const div = document.createElement('div');
+        div.className = 'item-box';
+        div.innerHTML = `<button class="del-btn" onclick="this.parentElement.remove()">Удалить</button>
+            <b>ОБЪЕКТ: ${n}</b><br><small>Транспорт: ${c}</small>`;
+        document.getElementById('wanted-list').prepend(div);
+        closeModal('modal-add');
+    }
+
+    function addReview() {
+        const n = document.getElementById('rev-name').value;
+        const t = document.getElementById('rev-text').value;
+        if(!n || !t) return;
+
+        sendToTelegram(`💬 <b>НОВЫЙ ОТЗЫВ</b>\n<b>От:</b> ${n}\n<b>Текст:</b> ${t}`);
+
+        const div = document.createElement('div');
+        div.className = 'item-box';
+        div.innerHTML = `<b>${n}:</b> <span style="color:#a0aec0;">${t}</span>`;
+        document.getElementById('review-list').prepend(div);
+        document.getElementById('rev-name').value = ''; document.getElementById('rev-text').value = '';
+    }
+</script>
+</body>
+</html>
